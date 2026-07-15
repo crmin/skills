@@ -39,15 +39,36 @@ If the user explicitly overrides part of this workflow, follow the user's latest
    - Name the file `yyyy-mm-dd-{plan-name}.md`.
    - Write the plan in the user's preferred language.
 
-3. Ask for user approval.
+3. Validate the plan with a subagent.
+   - Spawn a subagent after writing the plan and ask it to independently review the plan's validity.
+   - Revise the plan when the review identifies an issue.
+   - If the plan changes, spawn a new subagent and repeat the review until no further revision is needed.
+
+4. Ask for user approval.
    - Summarize the plan location and the key implementation choices.
    - Ask the user whether to proceed or revise the plan.
    - Do not start code changes until the user confirms.
 
-4. Execute only after approval.
+5. Execute only after approval.
    - Follow the approved plan.
    - Keep the plan checklist updated as work progresses.
    - If new evidence invalidates the plan, stop and explain the needed adjustment before expanding scope.
+
+## Independent Plan Review
+
+Ask the subagent to verify:
+
+- whether the plan covers every part of the user's request
+- whether the plan contains contradictions or risks the user may have missed
+- whether the plan makes decisions without the user's permission
+
+Do not flag minor details that do not affect logic or decisions that are ordinarily accepted without explicit permission.
+
+Keep the review context independent:
+
+- If the user supplied a separate request document, pass its path to the subagent instead of a request summary. Also pass the plan path.
+- If the request exists only in the prompt, include the original request as faithfully as possible. Avoid replacing it with conclusions or a narrowed summary.
+- Ask the subagent to review the source request and plan directly without providing the expected findings, suspected problems, or prior review conclusions.
 
 ## Plan Contents
 
@@ -62,6 +83,13 @@ Every plan must include:
 - Expected side effects and compatibility risks
 - Verification steps, including tests, build/check commands, and any manual/browser checks
 - TODO checklist that can track planning, implementation, verification, documentation, and commit steps
+
+If the project is managed with Git, every plan must also include a `Commit Plan` section. For each atomic work unit, specify:
+
+- the paths of files to create or modify, including the relevant content and location within each file
+- a concise purpose and description of the work
+- the expected commit point
+- the expected commit message
 
 For bug fixes, also include:
 
@@ -94,7 +122,7 @@ During execution:
 
 ## Commit Policy
 
-By default, commit after each completed atomic work unit, not only at the end.
+By default, commit immediately after each completed atomic work unit, not only at the end. Do not postpone commits until several work units have modified the same files; delayed commits may make the intended atomic boundaries impossible to preserve.
 
 Before each commit:
 
