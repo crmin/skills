@@ -4,7 +4,7 @@ Reviewers는 변경 사항을 네 에이전트로 검토하고 교차 검토를 
 
 ## 설치
 
-이 저장소의 루트에서 실행합니다. Codex가 기존 스킬을 `~/.codex/skills/reviewers`에서 불러오는 환경이라면 첫 줄을 기존 스킬 경로에 맞춥니다.
+[저장소의 main 브랜치](https://github.com/crmin/skills/tree/main)를 내려받은 뒤 저장소 루트에서 실행합니다. Codex가 기존 스킬을 `~/.codex/skills/reviewers`에서 불러오는 환경이라면 첫 줄을 기존 스킬 경로에 맞춥니다.
 
 ```bash
 reviewers_skill_dir="$HOME/.agents/skills/reviewers"
